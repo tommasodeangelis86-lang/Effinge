@@ -1,7 +1,7 @@
 ---
 layout: elenco-editori.njk
-titolo: "Invio manoscritti: l’elenco di 30 editori italiani"
-titolo_completo: "Invio spontaneo di manoscritti: 30 editori italiani | Effinge"
+titolo: "Quali editori accettano manoscritti? Lista completa"
+titolo_completo: "Quali editori accettano manoscritti? Lista completa | Effinge"
 seo_descrizione: "Elenco di 30 editori italiani per l’invio di un manoscritto. Scopri chi accetta proposte spontanee, quali collane leggere e dove inviare il testo."
 ordine: -10
 date: 2026-11-28
