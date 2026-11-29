@@ -190,7 +190,7 @@ Componente `Scrittura` in `sito.js`. Ogni lettera (o parola) diventa uno `<span 
 - I contenuti modificabili stanno in `src/_data/*.json` e `src/testi/*.md`, gestiti dal pannello Pages CMS (`.pages.yml`). Un campo nuovo va aggiunto anche lì.
 - **CSP** generata dal transform `sicurezza` in `eleventy.config.js`:
   - gli script inline del `<head>` sono autorizzati per hash. I font sono locali;
-  - le pagine pubbliche con il pannello «Preferenze statistiche» ammettono i domini di Tag Manager e Analytics. `statistiche.js` carica il contenitore soltanto con un consenso esplicito. In Scrivi, Checklist manoscritto e Strumenti non compaiono né il pannello né le eccezioni CSP.
+  - le pagine pubbliche con il pannello «Preferenze statistiche» ammettono i domini del tag Google e della raccolta Analytics. `statistiche.js` carica il tag diretto del flusso GA4 `G-EK905T9Y8W` soltanto con un consenso esplicito. In Scrivi, Checklist manoscritto e Strumenti non compaiono né il pannello né le eccezioni CSP.
 - Il pannello delle statistiche usa gli stessi colori e pulsanti del sito. «Rifiuta» e «Consenti» hanno lo stesso peso visivo. Il piè di pagina riapre il pannello anche dopo la prima scelta.
 - Test: `npx @11ty/eleventy`, poi `node tests/sito.mjs`, `node tests/guide.mjs`, `node tests/art.mjs`, `node tests/scrivi.mjs` e `node tests/voce.mjs` (Playwright; le API dei fornitori sono simulate).
 - `node tests/checkmanoscritto.mjs` prova analisi, correzioni, esportazione e riapertura con un DOCX sintetico.
