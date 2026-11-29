@@ -2,11 +2,11 @@
 layout: elenco-editori.njk
 titolo: "Quali editori accettano manoscritti? Lista completa"
 titolo_completo: "Quali editori accettano manoscritti? Lista completa | Effinge"
-seo_descrizione: "Elenco di 30 editori italiani per l’invio di un manoscritto. Scopri chi accetta proposte spontanee, quali collane leggere e dove inviare il testo."
+seo_descrizione: "Mondadori, Einaudi, Giunti e altri editori che accettano manoscritti. Elenco di 30 case editrici con collane, regole e link per l’invio spontaneo."
 ordine: -10
 date: 2026-11-28
 verifica_editori: 2026-11-28
-introduzione_editori: "A chi inviare un manoscritto? Qui trovi 30 case editrici con collane, link ufficiali e istruzioni per l’invio spontaneo."
+introduzione_editori: "Mondadori, Einaudi, Giunti, Adelphi e Longanesi accettano l’invio spontaneo di manoscritti. In questo elenco di 30 editori italiani trovi le collane da consultare, lo stato degli invii e i link ufficiali per proporre il tuo testo."
 editori:
   - nome: Mondadori
     gruppo: narrativa
