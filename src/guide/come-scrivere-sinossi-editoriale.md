@@ -70,4 +70,6 @@ Trasforma lo schema in tre paragrafi. Tieni visibile la decisione del protagonis
 
 ### Ultimo controllo prima dell’invio
 
+Consulta le modalità di [invio spontaneo dei manoscritti agli editori italiani](/guide/invio-manoscritti-editori-italiani/) prima di chiudere gli allegati. Il limite dipende dalla redazione. Mondadori indica al massimo due cartelle di sinossi, mentre Einaudi chiede l’opera completa per la narrativa e rende facoltativa una breve descrizione.
+
 Incolla la bozza nel [calcolatore delle cartelle editoriali](/strumenti/calcola-cartelle-editoriali/). Se superi il limite, inizia da aggettivi generici, titoli dei capitoli e nomi secondari. Conserva le svolte e il finale. La guida alle [cartelle editoriali](/guide/cartelle-editoriali/) spiega che cosa entra nel totale, mentre quella su [lunghezza del romanzo](/guide/lunghezza-romanzo-capitoli/) ti aiuta a indicare la misura del manoscritto. Per accompagnare gli allegati, prepara anche una [lettera di presentazione](/guide/lettera-presentazione-editore-agenzia/) con le informazioni pratiche dell’invio.
