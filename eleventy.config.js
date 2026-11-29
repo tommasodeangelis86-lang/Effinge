@@ -25,11 +25,11 @@ function regolaDiSicurezza(html) {
   });
   const archivio = /data-scrivi-app data-archivio-url="(https:\/\/[a-z0-9]{20}\.supabase\.co)"/.exec(html)?.[1];
   const statistiche = /<script src="\/assets\/js\/statistiche\.js\?v=[^"]+" defer><\/script>/.test(html);
-  const tagManager = statistiche ? ' https://www.googletagmanager.com' : '';
-  const raccolta = statistiche ? tagManager + ' https://*.google-analytics.com' : '';
+  const tagGoogle = statistiche ? ' https://www.googletagmanager.com' : '';
+  const raccolta = statistiche ? tagGoogle + ' https://*.google-analytics.com https://*.analytics.google.com' : '';
   return [
     "default-src 'self'",
-    "script-src 'self' " + [...hash].join(' ') + tagManager,
+    "script-src 'self' " + [...hash].join(' ') + tagGoogle,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:" + raccolta,
     "font-src 'self'",

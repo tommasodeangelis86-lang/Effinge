@@ -103,43 +103,48 @@ for (const [w, h, tag] of [[1440, 900, 'desk'], [390, 844, 'tel']]) {
 {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
-  let richiesteTagManager = 0;
+  const richiesteTagGoogle = [];
   await ctx.route('https://www.googletagmanager.com/**', async route => {
-    richiesteTagManager++;
-    await route.fulfill({ contentType: 'application/javascript', body: 'window.tagManagerTest = true;' });
+    richiesteTagGoogle.push(route.request().url());
+    await route.fulfill({ contentType: 'application/javascript', body: 'window.tagGoogleTest = true;' });
   });
   const pannello = page.getByRole('region', { name: 'Statistiche di navigazione' });
   const preferenze = page.getByRole('button', { name: 'Preferenze statistiche' });
   await page.goto(home);
   await pannello.waitFor();
   await noSideScroll(page, 'statistiche');
-  assert.equal(richiesteTagManager, 0, 'Prima del consenso');
+  assert.equal(richiesteTagGoogle.length, 0, 'Prima del consenso');
   await pannello.getByRole('button', { name: 'Rifiuta' }).click();
   await page.reload();
   assert.equal(await pannello.isVisible(), false);
-  assert.equal(richiesteTagManager, 0, 'Dopo un rifiuto già salvato');
+  assert.equal(richiesteTagGoogle.length, 0, 'Dopo un rifiuto già salvato');
 
   await preferenze.click();
   await pannello.getByRole('button', { name: 'Consenti' }).click();
-  await page.waitForFunction(() => window.tagManagerTest);
-  assert.equal(richiesteTagManager, 1);
+  await page.waitForFunction(() => window.tagGoogleTest);
+  assert.deepEqual(richiesteTagGoogle, ['https://www.googletagmanager.com/gtag/js?id=G-EK905T9Y8W']);
   assert.deepEqual(await page.evaluate(() => Array.from(window.dataLayer[1])), ['consent', 'update', { analytics_storage: 'granted' }]);
   assert.equal(await page.evaluate(() => window.dataLayer[0][2].ad_storage), 'denied');
+  assert.deepEqual(await page.evaluate(() => Array.from(window.dataLayer[3])), ['config', 'G-EK905T9Y8W', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: home
+  }]);
 
   for (const percorso of ['/scrivi/', '/checkmanoscritto/', '/strumenti/']) {
     await page.goto(base + percorso);
-    assert.equal(richiesteTagManager, 1, percorso);
+    assert.equal(richiesteTagGoogle.length, 1, percorso);
     assert.equal(await preferenze.count(), 0, percorso);
-    assert.doesNotMatch(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), /googletagmanager|google-analytics/);
+    assert.doesNotMatch(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'), /googletagmanager|google-analytics|analytics\.google\.com/);
   }
   await page.goto(home);
-  await page.waitForFunction(() => window.tagManagerTest);
-  assert.equal(richiesteTagManager, 2, 'Consenso ricordato');
+  await page.waitForFunction(() => window.tagGoogleTest);
+  assert.equal(richiesteTagGoogle.length, 2, 'Consenso ricordato');
   await page.evaluate(() => { document.cookie = '_ga=prova; Path=/'; });
   await preferenze.click();
   await Promise.all([page.waitForURL(home, { waitUntil: 'load' }), pannello.getByRole('button', { name: 'Rifiuta' }).click()]);
-  await page.waitForFunction(() => document.readyState === 'complete' && !window.tagManagerTest);
-  assert.equal(richiesteTagManager, 2, 'Dopo la revoca');
+  await page.waitForFunction(() => document.readyState === 'complete' && !window.tagGoogleTest);
+  assert.equal(richiesteTagGoogle.length, 2, 'Dopo la revoca');
   assert.equal((await ctx.cookies()).some(cookie => cookie.name === '_ga'), false);
   await ctx.close();
 }
