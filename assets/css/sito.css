@@ -384,8 +384,10 @@ html:not(.js) .guida + .comandi{display:none}
 .editori-indice ul{display:flex;flex-wrap:wrap;gap:4px 22px;margin:32px 0 0;padding:12px 0;border-block:1px solid var(--filo);list-style:none}
 .editori-indice a{display:inline-block;padding:4px 0}
 .editori-filtro{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;font:450 .875rem/1.5 var(--ui)}
+.editori-filtro label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%}
 .editori-filtro select{max-width:100%;padding:8px;border:1px solid var(--filo);border-radius:2px;background:var(--stanza-2);color:var(--testo);font:inherit}
 .editori-filtro [role="status"]{color:var(--testo-2)}
+.editori-filtro button{padding:4px 0;border:0;background:none;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
 .editori-gruppo,.editori-consigli{scroll-margin-top:6rem;margin-top:clamp(40px,7vw,72px)}
 .editori-gruppo h2,.editori-consigli h2,.elenco-editori .faq h2{margin:0 0 20px;font:400 clamp(2rem,4vw,3rem)/1.05 var(--display)}
 .editori-gruppo:not([hidden]) ~ .editori-gruppo{margin-top:clamp(54px,8vw,96px)}

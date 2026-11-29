@@ -91,14 +91,15 @@ export default function (config) {
   config.addFilter('assoluto', (path) => new URL(path, ORIGINE).href);
   config.addFilter('canonico', urlCanonico);
   const revisioni = new Map();
-  config.addFilter('ultimaModifica', (path, data) => {
+  function ultimaModifica(path, data) {
     if (!revisioni.has(path)) {
       let revisione = '';
       try { revisione = execFileSync('git', ['log', '-1', '--format=%cs', '--', path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch {}
       revisioni.set(path, revisione);
     }
     return revisioni.get(path) || (data ? new Date(data).toISOString().slice(0, 10) : '');
-  });
+  }
+  config.addFilter('ultimaModifica', ultimaModifica);
   config.addFilter('json', (v) => JSON.stringify(v));
   // Dati strutturati schema.org: rivista (homepage), articolo (testi), applicazione (Scrivi), raccolta (archivio)
   config.addFilter('jsonld', function (d, page, s) {
@@ -118,7 +119,7 @@ export default function (config) {
         image: d.immagine ? base + d.immagine : base + '/assets/effinge-anteprima.png' };
     } else if (d.layout === 'guida.njk' || d.layout === 'elenco-editori.njk') {
       dati = [{ '@type': 'Article', headline: d.titolo, description: d.seo_descrizione || '', datePublished: new Date(page.date).toISOString().slice(0, 10),
-        dateModified: d.verifica_editori ? new Date(d.verifica_editori).toISOString().slice(0, 10) : undefined,
+        dateModified: d.layout === 'elenco-editori.njk' ? ultimaModifica(page.inputPath, page.date) : undefined,
         inLanguage: 'it-IT', url, mainEntityOfPage: url, publisher: editore, image: base + '/assets/effinge-anteprima.png' }];
     } else if (page.url === '/scrivi/' || d.strumento) {
       dati = { '@type': 'WebApplication', name: d.strumento ? d.titolo : 'Foglio Effinge', url, applicationCategory: 'ProductivityApplication', operatingSystem: 'Web', inLanguage: 'it-IT',
@@ -129,6 +130,15 @@ export default function (config) {
       dati = { '@type': 'WebPage', name: d.titolo, url, inLanguage: 'it-IT', isPartOf: { '@type': 'WebSite', name: s.sito.nome, url: base + '/' } };
     }
     const grafo = { '@context': 'https://schema.org', '@graph': [].concat(dati) };
+    if (d.layout === 'elenco-editori.njk') {
+      grafo['@graph'].push({
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Guide per chi scrive', item: base + '/guide/' },
+          { '@type': 'ListItem', position: 2, name: d.titolo, item: url },
+        ],
+      });
+    }
     if (d.faq?.length) grafo['@graph'].push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: d.faq.map((q) => ({ '@type': 'Question', name: q.d, acceptedAnswer: { '@type': 'Answer', text: q.r } })) });
     // niente «</script>» possibile nel testo: si rende innocuo il carattere «<»
     return JSON.stringify(grafo).replace(/</g, '\\u003c');

@@ -25,12 +25,19 @@ for (const [nome, vp] of [['desk', { width: 1280, height: 900 }], ['tel', { widt
   ok(await righe.count() === 30 && await p.locator('.editori-riga a[href^="https:"]').count() >= 30, nome + ' editori e link ufficiali');
   ok(await p.locator('main .foglio').count() === 0 && await p.evaluate(() => document.documentElement.scrollWidth) <= vp.width,
     nome + ' elenco su fondo del sito senza scorrimento orizzontale');
+  ok((await p.locator('.editori-testa strong').textContent()).includes('20 editori con invii aperti'), nome + ' riepilogo invii aperti');
+  await p.locator('#stato-editori').selectOption('aperti');
+  ok(await p.locator('.editori-riga:visible').count() === 20 && await p.locator('#finestre').isHidden(),
+    nome + ' filtro invii aperti');
   await p.locator('#genere-editori').selectOption('romance');
-  ok((await p.locator('.editori-riga:visible h3').allTextContents()).join(', ') === 'Triskell Edizioni, Delos Digital, Newton Compton',
-    nome + ' filtro romance');
+  ok((await p.locator('.editori-riga:visible h3').allTextContents()).join(', ') === 'Triskell Edizioni, Delos Digital',
+    nome + ' filtri romance e invii aperti combinati');
   ok(await p.locator('#narrativa').isHidden() && await p.locator('a[href="#narrativa"]').isHidden(), nome + ' gruppi vuoti nascosti');
-  await p.locator('#genere-editori').selectOption('');
+  await p.locator('#stato-editori').selectOption('finestre');
+  ok(await p.getByRole('status').textContent() === 'Nessun editore con questi filtri', nome + ' messaggio filtri senza risultati');
+  await p.getByRole('button', { name: 'Azzera filtri' }).click();
   ok(await p.locator('.editori-riga:visible').count() === 30, nome + ' reset filtro');
+  ok(await p.locator('#genere-editori').evaluate(e => document.activeElement === e), nome + ' focus dopo reset');
   await p.screenshot({ path: OUT + '/editori-' + nome + '.png' });
   await p.close();
 }

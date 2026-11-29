@@ -21,6 +21,8 @@ faq:
 
 Una **lettera di presentazione per un editore o un’agenzia** accompagna il manoscritto con titolo, genere, lunghezza, una breve frase sulla storia e l’elenco degli allegati. Usa pochi paragrafi e un oggetto riconoscibile. Parti dalle indicazioni d’invio che ti sono state date.
 
+Se stai ancora scegliendo il destinatario, consulta l’[elenco degli editori italiani che accettano manoscritti](/guide/invio-manoscritti-editori-italiani/). Trovi le istruzioni ufficiali da usare per scegliere il canale e gli allegati.
+
 ## Prima di aprire la bozza dell’email
 
 Verifica che il destinatario accetti proposte e che il tuo genere rientri tra quelli che valuta. Controlla il canale previsto, i materiali richiesti e il formato dei file. Una procedura può chiedere solo un estratto e una sinossi, oppure il manoscritto intero. Se è previsto un modulo, prepara gli stessi elementi e inseriscili nei campi corrispondenti. Tieni vicini le istruzioni e il file pronto, così puoi controllarli mentre prepari il messaggio.

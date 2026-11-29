@@ -2,7 +2,7 @@
 layout: elenco-editori.njk
 titolo: "Quali editori accettano manoscritti? Lista completa"
 titolo_completo: "Quali editori accettano manoscritti? Lista completa | Effinge"
-seo_descrizione: "Mondadori, Einaudi, Giunti e altri editori che accettano manoscritti. Elenco di 30 case editrici con collane, regole e link per l’invio spontaneo."
+seo_descrizione: "Scopri quali editori italiani accettano manoscritti. Elenco di 30 case editrici con invii aperti, finestre, collane e link ufficiali per le proposte."
 ordine: -10
 date: 2026-11-28
 verifica_editori: 2026-11-28
@@ -209,6 +209,8 @@ editori:
 faq:
   - d: "Quali editori accettano l’invio spontaneo di manoscritti?"
     r: "Tra gli editori con un canale pubblico ci sono Mondadori, Einaudi, Giunti, Adelphi e Longanesi. Verifica le istruzioni del singolo editore per sapere quali generi valuta e in quale formato riceve i testi."
+  - d: "Si può mandare un manoscritto a un editore senza agente?"
+    r: "Sì, quando la casa editrice prevede un canale per le proposte spontanee. Puoi contattare direttamente la redazione tramite il modulo o l’indirizzo pubblicato nelle istruzioni. Verifica se il canale è aperto e se comprende il tuo genere."
   - d: "Per proporre un romanzo devo mandare il manoscritto completo?"
     r: "Dipende dall’editore. Einaudi chiede l’opera completa per la narrativa. Marsilio parte da una scheda e una breve biografia. De Tomi chiede inizialmente incipit e sinossi con il finale."
   - d: "Come scelgo una casa editrice adatta al mio manoscritto?"
@@ -222,5 +224,11 @@ faq:
 **Parti da due o tre libri recenti.** Cerca nel catalogo romanzi simili al tuo per lettore, misura e voce. Se scrivi uno storico, chiediti quanto pesa la ricostruzione dell’epoca nei titoli della collana. Se scrivi un giallo, guarda quanto spazio il catalogo riserva all’indagine, all’ambientazione e ai personaggi ricorrenti.
 
 **Stringi l’elenco a tre o cinque destinatari.** Per ciascuno annota la collana, un titolo pertinente e la ragione per cui il tuo testo potrebbe interessare quella redazione. Poi controlla l’avviso ufficiale e prepara i materiali nel formato richiesto. Una sinossi completa può essere essenziale per un editore e insufficiente da sola per un altro.
+
+### Che cosa inviare alla redazione
+
+- **Manoscritto e sinossi.** Mondadori riceve il testo in digitale con una sinossi di massimo due cartelle.
+- **PDF tramite modulo.** Giunti riceve l’opera completa e revisionata con un limite di 5 MB.
+- **Scheda e nota biografica.** Marsilio chiede questi due materiali al primo contatto. La redazione può chiedere il testo in seguito.
 
 **Prima di inviare**, passa dalla [Checklist manoscritto](/checkmanoscritto/). Qui trovi anche le guide per [scrivere la sinossi](/guide/come-scrivere-sinossi-editoriale/) e [preparare la lettera di presentazione](/guide/lettera-presentazione-editore-agenzia/).

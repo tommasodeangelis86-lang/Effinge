@@ -3,10 +3,10 @@ layout: base.njk
 script: /assets/js/editori.js
 ---
 {%- set sezioni = [
-  { id: 'narrativa', titolo: 'Narrativa per adulti', link: 'Invii aperti', azione: 'Regole e invio' },
-  { id: 'specializzati', titolo: 'Romance, fantastico, ragazzi e graphic novel', link: 'Specializzati', azione: 'Regole e invio' },
-  { id: 'finestre', titolo: 'Prossime finestre di invio', link: 'Finestre', azione: 'Finestra e regole' },
-  { id: 'cataloghi', titolo: 'Cataloghi da consultare', link: 'Cataloghi', azione: 'Contatti ufficiali' }
+  { id: 'narrativa', titolo: 'Narrativa per adulti', link: 'Narrativa per adulti', azione: 'Regole e invio', stato: 'aperti' },
+  { id: 'specializzati', titolo: 'Romance, fantastico, ragazzi e graphic novel', link: 'Editori specializzati', azione: 'Regole e invio', stato: 'aperti' },
+  { id: 'finestre', titolo: 'Prossime finestre di invio', link: 'Finestre di invio', azione: 'Finestra e regole', stato: 'finestre' },
+  { id: 'cataloghi', titolo: 'Invii sospesi e cataloghi da consultare', link: 'Altri cataloghi', azione: 'Contatti ufficiali', stato: 'cataloghi' }
 ] -%}
 {%- set generi = {
   letteraria: 'Narrativa letteraria',
@@ -22,6 +22,7 @@ script: /assets/js/editori.js
     <a class="editori-indietro" href="/guide/">← Guide per chi scrive</a>
     <h1>{{ titolo }}</h1>
     <p>{{ introduzione_editori }}</p>
+    <p class="editori-data"><strong>{{ editori | rejectattr('stato') | length }} editori con invii aperti</strong> su {{ editori | length }} in elenco, comprese le proposte riservate a generi o pubblici specifici.</p>
     <p class="editori-data">Ultima verifica <time datetime="{{ verifica_editori | dataIso }}">{{ verifica_editori | dataEstesa }}</time></p>
   </header>
 
@@ -34,18 +35,24 @@ script: /assets/js/editori.js
     </ul>
   </nav>
   <div class="editori-filtro" data-filtro-editori hidden>
-    <label for="genere-editori">Filtra per genere</label>
-    <select id="genere-editori">
-      <option value="">Tutti i generi</option>
-      {%- for id, nome in generi %}
-      <option value="{{ id }}">{{ nome }}</option>
-      {%- endfor %}
-    </select>
+    <label>Genere <select id="genere-editori">
+        <option value="">Tutti i generi</option>
+        {%- for id, nome in generi %}
+        <option value="{{ id }}">{{ nome }}</option>
+        {%- endfor %}
+      </select></label>
+    <label>Stato degli invii <select id="stato-editori">
+        <option value="">Tutti gli stati</option>
+        <option value="aperti">Invii aperti</option>
+        <option value="finestre">Prossime finestre</option>
+        <option value="cataloghi">Sospesi o canale non indicato</option>
+      </select></label>
     <span role="status" data-totale-editori></span>
+    <button type="button" data-reset-editori hidden>Azzera filtri</button>
   </div>
 
   {%- for sezione in sezioni %}
-  <section class="editori-gruppo" id="{{ sezione.id }}" aria-labelledby="h-{{ sezione.id }}" data-gruppo-editori>
+  <section class="editori-gruppo" id="{{ sezione.id }}" aria-labelledby="h-{{ sezione.id }}" data-gruppo-editori="{{ sezione.stato }}">
     <h2 id="h-{{ sezione.id }}">{{ sezione.titolo }}</h2>
     <ul class="editori-righe">
       {%- for editore in editori %}

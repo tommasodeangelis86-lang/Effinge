@@ -21,6 +21,8 @@ Chi legge manoscritti ne riceve molti. Un testo impaginato con ordine non garant
 
 Prima di tutto, però: **le indicazioni dell’editore vengono prima di qualsiasi guida.** Molte case editrici e agenzie pubblicano le loro norme nella pagina dedicata all’invio dei manoscritti. Se ci sono, seguile alla lettera.
 
+Nell’[elenco delle case editrici e delle regole di invio](/guide/invio-manoscritti-editori-italiani/) puoi controllare quali editori ricevono proposte e se chiedono PDF, file Word o altri materiali.
+
 ## Modello Word per il manoscritto
 
 <a href="/media/effinge-modello-manoscritto.docx" download>Scarica il modello Word gratuito (.docx)</a>. Trovi un frontespizio, due capitoli di esempio su pagine separate e la numerazione nel piè di pagina. Il documento è in A4, Times New Roman 12, con margini di 2,3 cm, interlinea 1,5 e rientro della prima riga di 0,42 cm.
