@@ -31,12 +31,18 @@
       ad_personalization: 'denied'
     });
     gtag('consent', 'update', { analytics_storage: 'granted' });
-    gtag('js', new Date());
-    gtag('config', idGA4, {
+    var debug = new URLSearchParams(location.search).get('debug-ga') === '1';
+    var configurazione = {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       page_location: location.origin + location.pathname
-    });
+    };
+    if (debug) configurazione.send_page_view = false;
+    gtag('set', configurazione);
+    gtag('js', new Date());
+    gtag('config', idGA4);
+    // In debug la visita esplicita sostituisce quella automatica del tag Google.
+    if (debug) gtag('event', 'page_view', { debug_mode: true, send_to: idGA4 });
     var script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + idGA4;

@@ -110,7 +110,8 @@ for (const [w, h, tag] of [[1440, 900, 'desk'], [390, 844, 'tel']]) {
   });
   const pannello = page.getByRole('region', { name: 'Statistiche di navigazione' });
   const preferenze = page.getByRole('button', { name: 'Preferenze statistiche' });
-  await page.goto(home);
+  const urlDebug = home + '?debug-ga=1';
+  await page.goto(urlDebug);
   await pannello.waitFor();
   await noSideScroll(page, 'statistiche');
   assert.equal(richiesteTagGoogle.length, 0, 'Prima del consenso');
@@ -119,17 +120,19 @@ for (const [w, h, tag] of [[1440, 900, 'desk'], [390, 844, 'tel']]) {
   assert.equal(await pannello.isVisible(), false);
   assert.equal(richiesteTagGoogle.length, 0, 'Dopo un rifiuto già salvato');
 
+  await page.goto(home);
   await preferenze.click();
   await pannello.getByRole('button', { name: 'Consenti' }).click();
   await page.waitForFunction(() => window.tagGoogleTest);
   assert.deepEqual(richiesteTagGoogle, ['https://www.googletagmanager.com/gtag/js?id=G-EK905T9Y8W']);
   assert.deepEqual(await page.evaluate(() => Array.from(window.dataLayer[1])), ['consent', 'update', { analytics_storage: 'granted' }]);
   assert.equal(await page.evaluate(() => window.dataLayer[0][2].ad_storage), 'denied');
-  assert.deepEqual(await page.evaluate(() => Array.from(window.dataLayer[3])), ['config', 'G-EK905T9Y8W', {
+  assert.deepEqual(await page.evaluate(() => Array.from(window.dataLayer[2])), ['set', {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     page_location: home
   }]);
+  assert.deepEqual(await page.evaluate(() => [...window.dataLayer[4]]), ['config', 'G-EK905T9Y8W']);
 
   for (const percorso of ['/scrivi/', '/checkmanoscritto/', '/strumenti/']) {
     await page.goto(base + percorso);
@@ -140,11 +143,24 @@ for (const [w, h, tag] of [[1440, 900, 'desk'], [390, 844, 'tel']]) {
   await page.goto(home);
   await page.waitForFunction(() => window.tagGoogleTest);
   assert.equal(richiesteTagGoogle.length, 2, 'Consenso ricordato');
+  await page.goto(urlDebug);
+  await page.waitForFunction(() => window.tagGoogleTest);
+  assert.equal(richiesteTagGoogle.length, 3, 'Una sola richiesta con debug attivo');
+  assert.deepEqual(await page.evaluate(() => [...window.dataLayer[2]]), ['set', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: home,
+    send_page_view: false
+  }]);
+  assert.deepEqual(await page.evaluate(() => [...window.dataLayer[5]]), ['event', 'page_view', {
+    debug_mode: true,
+    send_to: 'G-EK905T9Y8W'
+  }]);
   await page.evaluate(() => { document.cookie = '_ga=prova; Path=/'; });
   await preferenze.click();
-  await Promise.all([page.waitForURL(home, { waitUntil: 'load' }), pannello.getByRole('button', { name: 'Rifiuta' }).click()]);
+  await Promise.all([page.waitForURL(urlDebug, { waitUntil: 'load' }), pannello.getByRole('button', { name: 'Rifiuta' }).click()]);
   await page.waitForFunction(() => document.readyState === 'complete' && !window.tagGoogleTest);
-  assert.equal(richiesteTagGoogle.length, 2, 'Dopo la revoca');
+  assert.equal(richiesteTagGoogle.length, 3, 'Dopo la revoca');
   assert.equal((await ctx.cookies()).some(cookie => cookie.name === '_ga'), false);
   await ctx.close();
 }
