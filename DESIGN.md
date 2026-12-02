@@ -51,7 +51,9 @@ Tre famiglie, ognuna con un compito. I file sono in `assets/fonts/` e vengono se
 
 Le **guide** usano paragrafi separati da `.9em` di spazio, senza rientro. Nella tabella delle misure del romanzo, Inter Tight e cifre tabulari tengono allineati parole, battute e cartelle. Le celle vanno a capo su telefono.
 
-L’**elenco editori** apre le Guide e compare come riga anche sopra le schede della home. Nella pagina i nomi e il tratto sopra ciascun gruppo usano l’oro caldo `#E6BD7F`. Si può filtrare per genere e stato degli invii. Le righe alternano due toni scuri e riportano i link ufficiali accanto allo stato degli invii. Su telefono lo stato e i link scendono sotto la descrizione, separati da un filo.
+L’**elenco editori** apre la sezione Guide della home con un foglio illuminato esteso su due colonne. Sotto il titolo, un filo separa i marchi in scala di grigi, serviti in locale da `assets/editori/`. Su telefono i marchi si dispongono in due righe. Nella pagina dell’elenco, i nomi e il tratto sopra ciascun gruppo usano l’oro caldo `#E6BD7F`. Si può filtrare per genere e stato degli invii. Le righe alternano due toni scuri e riportano i link ufficiali accanto allo stato degli invii. Su telefono lo stato e i link scendono sotto la descrizione, separati da un filo.
+
+Fonti dei marchi. [Mondadori](https://www.mondadori.it/) · [Einaudi](https://www.einaudi.it/) · [Giunti](https://giunti.it/) · [Adelphi](https://www.adelphi.it/) · [Longanesi](https://www.longanesi.it/) · [Marsilio](https://marsilioeditori.it/)
 
 Gli **strumenti** usano lo stesso foglio e la stessa lampada delle guide. I campi di testo e i contatori riprendono il calcolatore delle cartelle. L’anteprima 30 × 60 mostra la gabbia A4 su carta, con linee sottili. Su schermi stretti le voci Strumenti e Guide si impilano nel menu.
 

@@ -116,12 +116,28 @@ data-scrittura {{ parametriScrittura((a.velocita or 85) / 3, 0) }}
       <a href="/guide/">Tutte le guide <span aria-hidden="true">→</span></a>
       {%- endif %}
     </div>
-    {%- if elencoEditori %}
-    <ul class="archivio guide-invito-elenco">
-      <li><a href="{{ primaGuida.url }}"><span class="t">{{ primaGuida.data.titolo }}</span><span class="d" aria-hidden="true">→</span></a></li>
-    </ul>
-    {%- endif %}
     <ul class="guide-invito-griglia">
+      {%- if elencoEditori %}
+      {%- set loghiEditori = [
+        { nome: 'Mondadori', file: 'mondadori' },
+        { nome: 'Einaudi', file: 'einaudi' },
+        { nome: 'Giunti', file: 'giunti' },
+        { nome: 'Adelphi', file: 'adelphi' },
+        { nome: 'Longanesi', file: 'longanesi' },
+        { nome: 'Marsilio', file: 'marsilio' }
+      ] %}
+      <li class="guide-invito-prima">
+        <a class="foglio guide-invito-scheda guide-invito-editori" href="{{ primaGuida.url }}" data-lampada-puntatore aria-labelledby="h-guida-editori">
+          <h3 id="h-guida-editori">{{ primaGuida.data.titolo }}</h3>
+          <span aria-hidden="true">→</span>
+          <ul class="guide-loghi-editori" aria-label="Editori in evidenza">
+            {%- for editore in loghiEditori %}
+            <li><img src="/assets/editori/{{ editore.file }}.webp" alt="{{ editore.nome }}" loading="lazy" decoding="async"></li>
+            {%- endfor %}
+          </ul>
+        </a>
+      </li>
+      {%- endif %}
       {%- for guida in guideInGriglia | limita(limiteGuide) %}
       <li>
         <a class="foglio guide-invito-scheda" href="{{ guida.url }}" data-lampada-puntatore>
