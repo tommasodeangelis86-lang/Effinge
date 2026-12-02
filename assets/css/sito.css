@@ -400,6 +400,10 @@ html:not(.js) .guida + .comandi{display:none}
 .editori-riga{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,12rem);align-items:start;gap:14px 32px;
   padding:clamp(20px,3vw,28px) clamp(14px,2.5vw,28px);border-bottom:1px solid var(--filo);background:var(--stanza-2)}
 .editori-riga:nth-child(odd of :not([hidden])){background:color-mix(in srgb,var(--stanza-2) 94%,var(--carta))}
+.editori-nome{display:flex;align-items:center;gap:clamp(10px,2vw,16px)}
+.editori-logo{flex:none;display:grid;place-items:center;width:clamp(64px,9vw,100px);height:clamp(34px,4vw,48px);padding:6px 8px;
+  border-radius:2px;background:var(--carta);isolation:isolate}
+.editori-logo img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
 .editori-riga h3{margin:0;color:var(--editori-oro);font:400 clamp(1.75rem,3.4vw,2.45rem)/1.05 var(--display)}
 .editori-generi,.editori-collane,.editori-stato{margin:6px 0 0;color:var(--testo-2);font:450 .8125rem/1.5 var(--ui)}
 .editori-collane{font:italic 400 1rem/1.4 var(--lettura)}

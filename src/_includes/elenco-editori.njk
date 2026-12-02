@@ -60,7 +60,12 @@ script: /assets/js/editori.js
           {%- set azione = 'Avviso ufficiale' if editore.stato == 'Invii sospesi' else sezione.azione %}
       <li class="editori-riga" data-generi="{{ editore.generi | join(' ') }}">
         <div class="editori-profilo">
-          <h3>{{ editore.nome }}</h3>
+          <div class="editori-nome">
+            {%- if editore.logo %}
+            <span class="editori-logo"><img src="/assets/editori/{{ editore.logo }}.webp" alt="" loading="lazy" decoding="async"></span>
+            {%- endif %}
+            <h3>{{ editore.nome }}</h3>
+          </div>
           <p class="editori-generi">{% for genere in editore.generi %}{{ generi[genere] }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
           {%- if editore.collane %}
           <p class="editori-collane">{{ editore.collane }}</p>

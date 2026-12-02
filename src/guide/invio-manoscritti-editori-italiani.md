@@ -9,12 +9,14 @@ verifica_editori: 2026-11-28
 introduzione_editori: "Mondadori, Einaudi, Giunti, Adelphi e Longanesi accettano l’invio spontaneo di manoscritti. In questo elenco di 30 editori italiani trovi le collane da consultare, lo stato degli invii e i link ufficiali per proporre il tuo testo."
 editori:
   - nome: Mondadori
+    logo: mondadori
     gruppo: narrativa
     generi: [letteraria, giallo, storico]
     collane: Scrittori italiani e stranieri
     nota: "Il catalogo va dal romanzo contemporaneo al thriller e allo storico. Per l’invio digitale prepara il manoscritto e una sinossi di massimo due cartelle."
     url: https://www.mondadori.it/contatti/
   - nome: Einaudi
+    logo: einaudi
     gruppo: narrativa
     generi: [letteraria, giallo]
     collane: Supercoralli, Stile Libero
@@ -22,6 +24,7 @@ editori:
     url: https://www.einaudi.it/contatti/
     catalogo: https://www.einaudi.it/collana/stile-libero/
   - nome: Giunti
+    logo: giunti
     gruppo: narrativa
     generi: [letteraria]
     collane: Scrittori Giunti
@@ -29,6 +32,7 @@ editori:
     url: https://manoscritti.giunti.it/
     catalogo: https://giunti.it/blogs/percorsi/scrittori-giunti-pagine-di-letteratura-contemporanea
   - nome: Adelphi
+    logo: adelphi
     gruppo: narrativa
     generi: [letteraria]
     collane: Fabula
@@ -36,12 +40,14 @@ editori:
     url: https://www.adelphi.it/contatti
     catalogo: https://www.adelphi.it/catalogo/collana/9
   - nome: Longanesi
+    logo: longanesi
     gruppo: narrativa
     generi: [letteraria, giallo, storico]
     collane: La Gaja Scienza
     nota: "Nel catalogo convivono narrativa italiana e internazionale, thriller, avventura e romanzi storici. Per proporsi via email servono scheda, breve biografia, sinossi dettagliata e testo completo in Word o PDF."
     url: https://www.longanesi.it/contattaci/
   - nome: Marsilio
+    logo: marsilio
     gruppo: narrativa
     generi: [letteraria, giallo]
     collane: Romanzi e racconti, Farfalle
@@ -49,29 +55,34 @@ editori:
     url: https://marsilioeditori.it/faq
     catalogo: https://marsilioeditori.it/catalogo/collana/4/romanzi-e-racconti
   - nome: La nave di Teseo
+    logo: la-nave-di-teseo
     gruppo: narrativa
     generi: [letteraria]
     collane: Oceani
     nota: "Oceani è un punto di partenza per confrontarsi con la narrativa letteraria italiana e internazionale. L’editore riceve i manoscritti all’indirizzo indicato e risponde in caso di interesse."
     url: https://lanavediteseo.eu/manoscritti-e-curriculum/
   - nome: Solferino
+    logo: solferino
     gruppo: narrativa
     generi: [letteraria, storico]
     nota: "Nel catalogo Narrativa trovi romanzi contemporanei, storie familiari e vicende private intrecciate alla storia. Nel modulo scegli «Manoscritti e proposte di pubblicazione». Accetta PDF, DOC e DOCX fino a 5 MB."
     url: https://www.solferinolibri.it/contatti/
   - nome: Fandango Libri
+    logo: fandango-libri
     gruppo: narrativa
     generi: [letteraria]
     collane: Narrativa Italiana
     nota: "Il catalogo di narrativa italiana è il riferimento per confrontare il tuo romanzo con le voci contemporanee pubblicate. La casa editrice chiede il manoscritto completo con la sinossi, all’indirizzo indicato."
     url: https://www.fandangolibri.it/contatti/
   - nome: Castelvecchi
+    logo: castelvecchi
     gruppo: narrativa
     generi: [letteraria]
     nota: "Narrativa e saggistica hanno recapiti distinti. La pagina spiega anche come segnalare se preferisci che la proposta resti a Castelvecchi, senza essere valutata da altri marchi del gruppo."
     url: https://www.castelvecchieditore.com/manoscritti/
     catalogo: https://www.castelvecchieditore.com/narrativa/
   - nome: Lindau
+    logo: lindau
     gruppo: narrativa
     generi: [letteraria]
     collane: Senza frontiere
@@ -79,58 +90,68 @@ editori:
     url: https://www.lindau.it/Invio-manoscritti
     catalogo: https://www.lindau.it/Collane/Senza-frontiere
   - nome: Edizioni Ares
+    logo: edizioni-ares
     gruppo: narrativa
     generi: [letteraria]
     collane: Narratori
     nota: "Per la narrativa confronta il tuo testo con la collana Narratori. La proposta comprende presentazione, indice di massima, testo integrale, battute spazi inclusi e profilo bio-bibliografico."
     url: https://www.edizioniares.it/pages/manoscritti
   - nome: Transeuropa
+    logo: transeuropa
     gruppo: narrativa
     generi: [letteraria]
     collane: Transeuropa Lab
     nota: "Per la narrativa chiede il testo integrale, la sinossi, una nota bio-bibliografica e le battute spazi inclusi. Transeuropa Lab indica un massimo di 240 pagine nel proprio formato da 1.800 battute."
     url: https://www.transeuropaedizioni.it/faq/
   - nome: De Tomi Editore
+    logo: de-tomi-editore
     gruppo: narrativa
     generi: [letteraria, giallo, fantastico]
     collane: Rivelazioni, Enigmi, Universi, Incubi
     nota: "Rivelazioni ospita la narrativa non di genere, Enigmi gialli e thriller, Universi fantasy e fantascienza, Incubi l’horror. Il modulo chiede un incipit e una sinossi che includa il finale."
     url: https://detomieditore.it/pages/invio-manoscritti
   - nome: Triskell Edizioni
+    logo: triskell-edizioni
     gruppo: specializzati
     generi: [romance]
     collane: Romance, Rainbow
     nota: "Romance è dedicata ai romanzi sentimentali e Rainbow al gay romance. Agli autori alla prima pubblicazione suggerisce opere autoconclusive. Controlla l’indirizzo della collana prima di inviare."
     url: https://triskelledizioni.it/pages/invio-manoscritti
   - nome: Delos Digital
+    logo: delos-digital
     gruppo: specializzati
     generi: [fantastico, giallo, romance]
     collane: Robotica.it, Innsmouth, Ucronica, Delos Crime
     nota: "Un riferimento anche per racconti lunghi e romanzi brevi. Robotica.it è dedicata alla fantascienza, Innsmouth al weird e Ucronica alla storia alternativa. Indica genere e collana e allega il testo completo."
     url: https://delos.digital/pubblica
   - nome: Mondadori Ragazzi
+    logo: mondadori-ragazzi
     gruppo: specializzati
     generi: [ragazzi]
     collane: Contemporanea, I Grandi
     nota: "Per narrativa destinata ai giovani lettori, confronta temi, lunghezza e fascia d’età con Contemporanea e I Grandi. L’invio digitale degli inediti ha un recapito dedicato."
     url: https://www.ragazzimondadori.it/contatti/
   - nome: De Agostini Libri
+    logo: de-agostini-libri
     gruppo: specializzati
     generi: [ragazzi]
     nota: "Per bambini, ragazzi, young adult e new adult. Chiede il testo completo in Word o PDF, con un pitch e una sinossi dettagliata. Il canale esclude la narrativa per adulti."
     url: https://www.deagostinilibri.it/contatti/scrivici
   - nome: Camelozampa
+    logo: camelozampa
     gruppo: specializzati
     generi: [ragazzi]
     collane: A bocca aperta, Le Piume, Le Sinapsi
     nota: "Le tre collane sono dedicate rispettivamente a 0–3 anni, albi illustrati e divulgazione illustrata. La casa editrice cerca anche narrativa per ragazzi e raccoglie le proposte tramite la piattaforma indicata."
     url: https://www.camelozampa.com/autori-illustratori/
   - nome: Tunué
+    logo: tunue
     gruppo: specializzati
     generi: [fumetto]
     nota: "Per progetti di graphic novel inediti. Prepara un unico PDF con sinossi, soggetto, schede dei personaggi e dieci tavole definitive e consecutive con dialoghi."
     url: https://www.tunue.com/pubblica-fumetti-libri/
   - nome: Fazi Editore
+    logo: fazi-editore
     gruppo: finestre
     generi: [letteraria, fantastico, ragazzi, giallo]
     collane: Le strade, Lainya, Darkside
@@ -138,12 +159,14 @@ editori:
     nota: "Le strade è un riferimento per la narrativa letteraria, Lainya per il fantastico e Darkside per il thriller. La prossima finestra annunciata è gennaio–febbraio 2027. La pagina indica finestre in gennaio–febbraio e luglio–agosto."
     url: https://fazieditore.it/chi-siamo/pubblica-con-noi
   - nome: Edizioni E/O
+    logo: edizioni-e-o
     gruppo: finestre
     generi: [letteraria]
     stato: Ottobre 2027
     nota: "Pubblica soprattutto narrativa letteraria, con una forte presenza di autori stranieri. Per l’invio di autori italiani l’editore chiede una sinossi entro 2.000 battute, un estratto entro 30 cartelle e una breve motivazione."
     url: https://www.edizionieo.it/invio-manoscritti
   - nome: Feltrinelli
+    logo: feltrinelli
     gruppo: cataloghi
     generi: [letteraria]
     collane: I Narratori
@@ -152,6 +175,7 @@ editori:
     url: https://www.feltrinellieditore.it/contatti/
     catalogo: https://www.feltrinellieditore.it/opera/collana/i-narratori/
   - nome: Neri Pozza
+    logo: neri-pozza
     gruppo: cataloghi
     generi: [letteraria, storico]
     collane: I Narratori delle Tavole
@@ -160,6 +184,7 @@ editori:
     url: https://neripozza.it/chi-siamo/contatti
     catalogo: https://neripozza.it/catalogo/collana/15
   - nome: nottetempo
+    logo: nottetempo
     gruppo: cataloghi
     generi: [letteraria]
     collane: Narrativa
@@ -168,6 +193,7 @@ editori:
     url: https://www.edizioninottetempo.it/foreignrights/manoscritti
     catalogo: https://www.edizioninottetempo.it/it/catalogo/collana/narrativa
   - nome: minimum fax
+    logo: minimum-fax
     gruppo: cataloghi
     generi: [letteraria]
     collane: Nichel
@@ -176,6 +202,7 @@ editori:
     url: https://www.minimumfax.com/contatti
     catalogo: https://www.minimumfax.com/shop/category/nichel-36
   - nome: Newton Compton
+    logo: newton-compton
     gruppo: cataloghi
     generi: [romance, giallo, storico]
     collane: Nuova Narrativa Newton
@@ -184,6 +211,7 @@ editori:
     url: https://www.newtoncompton.com/chi-siamo/contatti
     catalogo: https://www.newtoncompton.com/collana/nuova-narrativa-newton/20
   - nome: Sellerio
+    logo: sellerio
     gruppo: cataloghi
     generi: [letteraria, giallo]
     collane: La memoria
@@ -192,6 +220,7 @@ editori:
     url: https://www.sellerio.it/it/contatti/
     catalogo: https://www.sellerio.it/it/catalogo/Memoria/82
   - nome: Bompiani
+    logo: bompiani
     gruppo: cataloghi
     generi: [letteraria]
     collane: Narratori italiani
@@ -200,6 +229,7 @@ editori:
     url: https://www.bompiani.it/contatti
     catalogo: https://www.bompiani.it/collane/narratori_italiani-13
   - nome: Rizzoli
+    logo: rizzoli
     gruppo: cataloghi
     generi: [letteraria, giallo]
     stato: Canale non indicato
