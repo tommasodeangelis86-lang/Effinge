@@ -323,13 +323,17 @@ html:not(.lampada-accesa) .lettura-pagina .foglio .lampada{opacity:0!important;t
 .strumenti-invito-griglia h3{font-size:clamp(1.75rem,2.55vw,2.6rem)}
 .guide-invito-scheda span{font:400 1.25rem/1 var(--ui)}
 .guide-invito-altre{max-width:1180px;margin:clamp(24px,4vw,48px) auto 0;text-align:center}
-.guide-invito-elenco{margin-bottom:clamp(24px,4vw,48px)}
-.guide-invito-elenco a{grid-template-columns:minmax(0,1fr) auto}
-.guide-invito-elenco .t{grid-column:auto}
-.guide-invito-elenco .d{color:var(--testo-2)}
+.guide-invito-prima{grid-column:1/-1}
+.guide-invito-editori{grid-template-rows:auto 1fr;align-items:center;min-height:0;row-gap:clamp(18px,3vw,30px)}
+.guide-invito-editori h3{text-wrap:pretty}
+.guide-loghi-editori{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;
+  gap:clamp(10px,2.4vw,28px);margin:0;padding:clamp(16px,2.6vw,26px) 0 0;border-top:1px solid rgba(26,25,22,.24);list-style:none;
+  mix-blend-mode:multiply}
+.guide-loghi-editori img{display:block;width:100%;max-width:132px;height:34px;margin:0 auto;object-fit:contain;filter:grayscale(1)}
 @media (max-width:760px){
   .guide-invito-griglia{grid-template-columns:1fr}
   .guide-invito .sezione-testa{flex-wrap:wrap;gap:12px 24px}
+  .guide-loghi-editori{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .guida .lettura-testa .meta a{text-decoration:none}
 .guida .corpo{font-size:clamp(1.1rem,1rem + .4vw,1.225rem)}

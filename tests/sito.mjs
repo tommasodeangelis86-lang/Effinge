@@ -15,7 +15,7 @@ import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
 const site = join(root, '_site');
 const impostazioni = JSON.parse(await readFile(join(root, 'src/_data/impostazioni.json'), 'utf8'));
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain' };
 const server = createServer(async (req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]);
   if (p.endsWith('/')) p += 'index.html';
@@ -93,6 +93,21 @@ for (const [w, h, tag] of [[1440, 900, 'desk'], [390, 844, 'tel']]) {
   }
   await noSideScroll(page, tag + ' home');
   const primo = await page.evaluate(() => { const a = document.querySelector('a[href^="/testi/"]'); return a && a.getAttribute('href'); });
+  const schedeGuide = page.locator('#guide .guide-invito-griglia > li');
+  const elencoEditori = schedeGuide.first().getByRole('link');
+  await elencoEditori.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('.guide-loghi-editori img')).every(img => img.naturalWidth > 0));
+  assert.equal(await elencoEditori.getByRole('img').count(), 6, 'Marchi degli editori caricati');
+  assert.equal(await elencoEditori.locator('.lampada').count(), 2, 'Lampada sul foglio degli editori');
+  const primaScheda = await schedeGuide.first().boundingBox();
+  const guidaSinistra = await schedeGuide.nth(1).boundingBox();
+  const guidaDestra = await schedeGuide.nth(tag === 'desk' ? 2 : 1).boundingBox();
+  assert.ok(Math.abs(primaScheda.x - guidaSinistra.x) < 1 &&
+    Math.abs(primaScheda.x + primaScheda.width - guidaDestra.x - guidaDestra.width) < 1,
+    `${tag}: la scheda editori occupa tutta la griglia delle guide`);
+  await elencoEditori.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(base + '/guide/invio-manoscritti-editori-italiani/');
   if (!primo) { await ctx.close(); continue; }
   await page.goto(base + primo); await page.waitForTimeout(500);
   await page.evaluate(() => scrollTo(0, innerHeight * .9)); await page.waitForTimeout(900);

@@ -57,6 +57,7 @@ export default function (config) {
   config.addPassthroughCopy({ 'assets/fonts': 'assets/fonts' }, { filter: ['cormorant-*', 'eb-garamond-*', 'inter-tight-*'] });
   config.addPassthroughCopy('assets/js/statistiche.js');
   config.addPassthroughCopy('assets/js/editori.js');
+  config.addPassthroughCopy('assets/editori');
   config.addPassthroughCopy({ 'assets/js/scrivi-cloud.js': 'assets/js/scrivi-cloud.js' });
   config.addPassthroughCopy({ 'assets/js/strumenti.js': 'assets/js/strumenti.js', 'assets/css/strumenti.css': 'assets/css/strumenti.css', 'assets/templates': 'assets/templates' });
   config.addPassthroughCopy({ 'assets/favicon.png': 'favicon.png' });
