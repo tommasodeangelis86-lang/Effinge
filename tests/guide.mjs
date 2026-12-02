@@ -2,7 +2,7 @@ import { createRequire } from 'module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'http'; import fs from 'fs'; import path from 'path';
 const root = new URL('../_site', import.meta.url).pathname, OUT = process.env.OUT;
-const types = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.woff2':'font/woff2', '.png':'image/png', '.json':'application/json' };
+const types = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.woff2':'font/woff2', '.png':'image/png', '.webp':'image/webp', '.json':'application/json' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(root, p);
   fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); } }); }).listen(8765);
 const b = await chromium.launch(); const errs = [];
@@ -23,6 +23,10 @@ for (const [nome, vp] of [['desk', { width: 1280, height: 900 }], ['tel', { widt
   await p.locator('.archivio > li:first-child > a').click();
   const righe = p.locator('.editori-riga');
   ok(await righe.count() === 30 && await p.locator('.editori-riga a[href^="https:"]').count() >= 30, nome + ' editori e link ufficiali');
+  const marchi = await righe.evaluateAll(righe => righe.map(riga => riga.querySelector('.editori-logo img[alt=""][loading="lazy"]')?.getAttribute('src')));
+  ok(marchi.length === 30 && new Set(marchi).size === 30 && marchi.every(src => src?.startsWith('/assets/editori/')),
+    nome + ' un marchio locale per editore');
+  if (nome === 'desk') ok(marchi.every(src => src && fs.existsSync(path.join(root, src))), 'tutti i marchi nella build');
   ok(await p.locator('main .foglio').count() === 0 && await p.evaluate(() => document.documentElement.scrollWidth) <= vp.width,
     nome + ' elenco su fondo del sito senza scorrimento orizzontale');
   ok((await p.locator('.editori-testa strong').textContent()).includes('20 editori con invii aperti'), nome + ' riepilogo invii aperti');
