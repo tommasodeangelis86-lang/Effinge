@@ -10,6 +10,22 @@
   "titolo_altre": "Altre opere",
   "opere": [
     {
+      "titolo": "Sogno",
+      "slug": "sogno",
+      "alt": "Una casa bianca su una scogliera, sopra il mare blu, con una gradinata e fiori variopinti in primo piano.",
+      "sommario": "Una casa bianca sulla scogliera, tra fiori di campo e mare aperto.",
+      "stato": "Venduto",
+      "altra": false,
+      "fotoADestra": false,
+      "testo": [
+        "Una gradinata chiara sale tra i fiori e conduce a una casa bianca, raccolta su uno sperone di roccia. Sulla terrazza, i cuscini colorati riprendono i rossi e gli aranci del primo piano.",
+        "Oltre la scogliera, il blu del mare si fa più chiaro verso la costa lontana. Tra il riparo della casa e l’apertura dell’orizzonte, il dipinto trova la quiete suggerita dal titolo."
+      ],
+      "width": 760,
+      "height": 973,
+      "nel_mosaico": false
+    },
+    {
       "titolo": "Naples, 1882",
       "slug": "naples-1882",
       "alt": "Barche tirate in secca lungo la costa di Napoli, tra un promontorio e una città sullo sfondo.",
